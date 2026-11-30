@@ -24,7 +24,7 @@
         <div>
           <p class="eyebrow">AI engineering portfolio</p>
           <h1>Rishabh<br>Choudhary</h1>
-          <p class="hero-copy">Computer science undergraduate and project system architect interested in building intelligent systems, AI-powered applications, and scalable software.</p>
+          <p class="hero-copy">I build AI applications that retrieve evidence, test code, and explain predictions. My work spans LLM architecture, model fine-tuning, and evaluation.</p>
           <a class="button button-primary" href="#projects">Explore projects</a>
         </div>
         <aside class="hero-note" aria-labelledby="focus-title">
@@ -45,7 +45,11 @@
           <div class="card-content">
             <p class="eyebrow">Enterprise AI · System Architect</p>
             <h3>One Direction</h3>
-            <p>One assistant for twelve campus departments. It retrieves authorized synthetic student records and explains the relevant policy with citations.</p>
+            <p>One campus assistant for questions about academic records and policies across twelve departments.</p>
+            <p class="project-flow"><strong>How it works</strong> The system routes policy questions to departmental BM25 search and sends records requests to ten permission-checked tools. It combines exact calculations with cited guidance.</p>
+            <ul class="stack" aria-label="One Direction stack">
+              <li>BM25</li><li>Pydantic</li><li>Server-Sent Events</li><li>Typed record tools</li>
+            </ul>
             <div class="actions">
               <a class="button button-dark" href="one-direction.html">Read the case study</a>
               <a class="text-link" href="https://muse-one-front-door.enthusiasticthrush8.chatgpt.site/">Open live demo</a>
@@ -60,31 +64,43 @@
         <article class="card">
           <p class="eyebrow">LLM evaluation · Developer</p>
           <h3>Autonomous Web</h3>
-          <p>A local verification harness for AI-generated source-code repairs. It compiles patches, reruns acceptance tests, and preserves the last test-passing revision.</p>
+          <p>A local AI code-review tool that proposes repairs and checks them against acceptance tests.</p>
+          <p class="project-flow"><strong>How it works</strong> CodeBERT scores functions for potential defects, Qwen2.5-Coder proposes repairs, and a local harness compiles and tests each patch and keeps the last passing version.</p>
           <p class="result"><strong>63.69%</strong> Devign accuracy on 2,732 functions, compared with Microsoft’s published 62.08% CodeXGLUE baseline.</p>
-          <p class="stack">Python · CodeBERT · Qwen2.5-Coder · Ollama</p>
+          <ul class="stack" aria-label="Autonomous Web stack">
+            <li>CodeBERT</li><li>Qwen2.5-Coder</li><li>Ollama</li><li>Acceptance-test harness</li>
+          </ul>
         </article>
         <article class="card">
           <p class="eyebrow">Multimodal NLP research</p>
           <h3>ImplicitMABSA</h3>
-          <p>Analyzes a social post and its image to infer what the sentiment refers to when the target is implied. Cross-attention connects the text to image patches, and a learned gate controls how much the image contributes.</p>
+          <p>A multimodal NLP model that infers what a social post expresses sentiment about, even when the target is unnamed.</p>
+          <p class="project-flow"><strong>How it works</strong> RoBERTa encodes the post, CLIP encodes image patches, and gated cross-attention passes evidence to separate heads for named and implied targets.</p>
           <p class="result"><strong>11.70% to 31.22%</strong> joint F1 on development examples with implicit targets. The latest model reached 46.43% joint F1 on the separate Twitter-2015 named-target benchmark.</p>
           <p class="note">Naturally implicit targets still need a human-annotated evaluation.</p>
-          <p class="stack">RoBERTa · CLIP ViT · Cross-attention</p>
+          <ul class="stack" aria-label="ImplicitMABSA stack">
+            <li>RoBERTa-base</li><li>CLIP ViT-B/16</li><li>Gated cross-attention</li><li>Streamlit</li>
+          </ul>
         </article>
         <article class="card">
           <p class="eyebrow">Applied ML · Backend development</p>
           <h3>Netherite</h3>
-          <p>Built PreChaos, a real-time fatigue-risk feature for a Windows productivity app. It estimates risk from interaction patterns and optional webcam cues and shows which signals contributed.</p>
+          <p>PreChaos gives users real-time fatigue-risk feedback inside the Netherite productivity app.</p>
+          <p class="project-flow"><strong>How it works</strong> A FastAPI backend aggregates nine interaction and optional webcam features in 60-second windows. Logistic regression uses per-user baselines to score risk and surface contributing signals.</p>
           <p class="result"><strong>12 of 12</strong> synthetic inference scenarios passed checks for score bounds, repeatability, and explanations.</p>
-          <p class="stack">Python · FastAPI · scikit-learn · NumPy</p>
+          <ul class="stack" aria-label="Netherite stack">
+            <li>FastAPI</li><li>scikit-learn</li><li>Logistic regression</li><li>Rolling feature windows</li>
+          </ul>
         </article>
         <article class="card">
           <p class="eyebrow">Model fine-tuning · Pipeline development</p>
           <h3>IGNIS</h3>
-          <p>Prepared the training data, fine-tuned Qwen2.5-3B, and built a local loop that compiles generated competitive-programming solutions, runs supplied tests, and uses failures to guide revisions.</p>
+          <p>A competitive-programming assistant that generates and tests C++ solutions locally.</p>
+          <p class="project-flow"><strong>How it works</strong> I prepared a C++ problem dataset and fine-tuned Qwen2.5-3B with QLoRA. Compiler errors and test failures go back to the model to guide revisions.</p>
           <p class="result"><strong>6.7 s</strong> average response time versus approximately 69 s for the original model in a five-problem comparison.</p>
-          <p class="stack">Python · QLoRA · PyTorch · Transformers</p>
+          <ul class="stack" aria-label="IGNIS stack">
+            <li>QLoRA</li><li>PEFT</li><li>TRL</li><li>g++ (C++17)</li>
+          </ul>
         </article>
       </div>
     </section>
