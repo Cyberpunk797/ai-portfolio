@@ -61,14 +61,14 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
 .nav-links a { color: var(--muted); font-size: .94rem; text-decoration: none; }
 .nav-links a:hover, .site-footer a:hover { color: var(--gold-light); }
 
-.hero { overflow: clip; }
 .hero-layout {
-  position: relative;
-  isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: clamp(31rem, 49vw, 42rem);
-  padding-block: clamp(3.4rem, 8vw, 7rem);
+  padding-block: clamp(3.25rem, 7.5vw, 6rem);
+}
+.home-hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(1.5rem, 6vw, 5.5rem);
 }
 .hero-content { max-width: 39rem; }
 .eyebrow {
@@ -80,29 +80,61 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
 }
 .hero h1 {
   margin-top: .7rem;
-  font-size: clamp(4.6rem, 9.6vw, 8.3rem);
+  font-size: clamp(4.2rem, 8.75vw, 7.4rem);
   letter-spacing: -.04em;
-  line-height: .85;
+  line-height: .91;
 }
 .hero h1 em { display: block; color: var(--gold-light); font-weight: 400; }
 .hero-copy {
-  margin: 1.7rem 0 1.9rem;
+  margin: 1.4rem 0 1.6rem;
   max-width: 31rem;
   color: var(--muted);
   font-size: clamp(1.02rem, 1.65vw, 1.175rem);
 }
-.hero-art {
-  position: absolute;
-  z-index: -1;
-  right: -3rem;
-  top: 50%;
-  width: min(64%, 49rem);
-  transform: translateY(-50%);
-  mask-image: linear-gradient(90deg, transparent, #000 13%, #000 96%, transparent), linear-gradient(0deg, transparent, #000 21%, #000 93%, transparent);
-  mask-composite: intersect;
-  pointer-events: none;
+.hero-diagram {
+  width: min(100%, 28rem);
+  justify-self: end;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid var(--rule);
+  border-top-color: #84643d;
+  border-radius: .3rem;
+  background: var(--panel-deep);
 }
-.hero-art img { display: block; width: 100%; height: auto; }
+.hero-diagram figcaption { letter-spacing: .075em; }
+.flow {
+  --connector: #725434;
+  display: grid;
+  gap: .65rem;
+  margin-top: 1.15rem;
+  text-align: center;
+}
+.flow-node {
+  position: relative;
+  padding: .65rem .4rem;
+  border: 1px solid var(--rule);
+  border-radius: .15rem;
+  background: var(--panel);
+  color: var(--text);
+  font-size: clamp(.875rem, 1.55vw, 1rem);
+  font-weight: 500;
+}
+.flow-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+.flow-branches .flow-node::before,
+.flow-branches .flow-node::after {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: .72rem;
+  background: var(--connector);
+  content: "";
+}
+.flow-branches .flow-node::before { bottom: 100%; }
+.flow-branches .flow-node::after { top: 100%; }
+.flow-output { background: #21190f; border-color: #725434; color: var(--gold-light); }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.4rem; margin-top: 1.4rem; }
 .hero-actions { margin-top: 0; }
 .button {
@@ -136,8 +168,8 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
 .focus-list dt { color: var(--gold-light); font-size: 1rem; font-weight: 600; }
 .focus-list dd { margin-top: .19rem; color: var(--muted); font-size: .9rem; }
 
-.projects { padding-block: clamp(3.1rem, 7.5vw, 6rem); }
-.projects > h2 { margin-bottom: 1.55rem; }
+.projects { padding-block: clamp(2.75rem, 5.6vw, 4.65rem); }
+.projects > h2 { margin-bottom: 1.45rem; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .card {
   display: flex;
@@ -146,7 +178,7 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
   padding: clamp(1.3rem, 3.3vw, 2.3rem);
   border: 1px solid var(--rule);
   border-radius: .4rem;
-  background: linear-gradient(150deg, var(--panel), var(--panel-deep) 75%);
+  background: var(--panel-deep);
 }
 .card > p:not(.eyebrow), .card-content > p:not(.eyebrow), .case-body section > p { color: var(--muted); }
 .card-featured {
@@ -156,7 +188,7 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
   align-items: center;
   gap: clamp(1.4rem, 4vw, 3.5rem);
   border-color: #6e5030;
-  background: radial-gradient(ellipse at 100% 0%, #2b2013, transparent 65%), var(--panel);
+  background: var(--panel);
 }
 .card-featured h3 { margin: .3rem 0 .7rem; font-size: clamp(3.05rem, 6.4vw, 5.4rem); }
 .card-content .project-flow { margin-top: .8rem; }
@@ -211,7 +243,6 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
 .bar-result { width: 80%; background: var(--gold-light); }
 
 .case-hero {
-  min-height: 0;
   grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
   gap: clamp(1.75rem, 5vw, 5rem);
   border-bottom: 1px solid var(--rule);
@@ -245,21 +276,15 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
 
 @media (max-width: 55rem) {
   .shell { width: calc(100% - 3rem); }
-  .hero-art { right: -3rem; width: 73%; opacity: .76; }
-  .hero-content { max-width: 31rem; }
-  .hero-copy { max-width: 26rem; }
   .card-featured { grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); }
 }
 @media (max-width: 46rem) {
-  .hero-art {
-    right: -3.5rem;
-    width: 82%;
-    opacity: .69;
-    mask-image: linear-gradient(90deg, transparent, #000 38%), linear-gradient(0deg, transparent, #000 34%, #000 83%, transparent);
-  }
-  .hero-copy { max-width: 23rem; }
   .card-featured, .case-hero { grid-template-columns: 1fr; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .home-hero { grid-template-columns: 1fr; gap: 1.8rem; }
+  .hero-diagram { width: 100%; justify-self: start; }
 }
 @media (max-width: 37rem) {
   .shell { width: calc(100% - 2.25rem); }
@@ -268,20 +293,9 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
   .monogram { width: 1.75rem; height: 1.75rem; font-size: 1rem; }
   .nav-links { gap: .68rem; }
   .nav-links a { font-size: .86rem; }
-  .hero-layout { min-height: 0; padding-block: 3.35rem 2.35rem; }
-  .hero h1 { font-size: clamp(4rem, 15vw, 5.85rem); }
+  .hero-layout { padding-block: 2.65rem 2.2rem; }
+  .hero h1 { font-size: clamp(3.65rem, 13vw, 5.35rem); }
   .hero-copy { margin: 1.2rem 0 1.35rem; }
-  .hero-art {
-    position: relative;
-    width: calc(100% + 1.5rem);
-    height: clamp(13rem, 57vw, 18rem);
-    inset: auto -.75rem;
-    margin: .65rem 0 -.75rem;
-    transform: none;
-    opacity: 1;
-    mask-image: linear-gradient(0deg, transparent, #000 12%, #000 93%, transparent);
-  }
-  .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; }
   .focus-list, .project-grid, .architecture, .metric-grid { grid-template-columns: 1fr; }
   .focus-list > div, .focus-list > div:first-child { padding: .7rem 0; }
   .focus-list > div + div { border-inline-start: 0; border-top: 1px solid var(--rule); }
