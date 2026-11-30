@@ -67,8 +67,7 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
   padding-block: clamp(3.25rem, 7.5vw, 6rem);
 }
 .home-hero {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(1.5rem, 6vw, 5.5rem);
+  background: radial-gradient(ellipse at 84% 44%, #322512, #1a130b 37%, transparent 74%);
 }
 .hero-content { max-width: 39rem; }
 .eyebrow {
@@ -91,50 +90,6 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
   color: var(--muted);
   font-size: clamp(1.02rem, 1.65vw, 1.175rem);
 }
-.hero-diagram {
-  width: min(100%, 28rem);
-  justify-self: end;
-  padding: clamp(1rem, 3vw, 1.8rem);
-  border: 1px solid var(--rule);
-  border-top-color: #84643d;
-  border-radius: .3rem;
-  background: var(--panel-deep);
-}
-.hero-diagram figcaption { letter-spacing: .075em; }
-.flow {
-  --connector: #725434;
-  display: grid;
-  gap: .65rem;
-  margin-top: 1.15rem;
-  text-align: center;
-}
-.flow-node {
-  position: relative;
-  padding: .65rem .4rem;
-  border: 1px solid var(--rule);
-  border-radius: .15rem;
-  background: var(--panel);
-  color: var(--text);
-  font-size: clamp(.875rem, 1.55vw, 1rem);
-  font-weight: 500;
-}
-.flow-branches {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .65rem;
-}
-.flow-branches .flow-node::before,
-.flow-branches .flow-node::after {
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  height: .72rem;
-  background: var(--connector);
-  content: "";
-}
-.flow-branches .flow-node::before { bottom: 100%; }
-.flow-branches .flow-node::after { top: 100%; }
-.flow-output { background: #21190f; border-color: #725434; color: var(--gold-light); }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.4rem; margin-top: 1.4rem; }
 .hero-actions { margin-top: 0; }
 .button {
@@ -281,10 +236,6 @@ h3 { font-size: clamp(2.35rem, 4vw, 3.2rem); }
 @media (max-width: 46rem) {
   .card-featured, .case-hero { grid-template-columns: 1fr; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 40rem) {
-  .home-hero { grid-template-columns: 1fr; gap: 1.8rem; }
-  .hero-diagram { width: 100%; justify-self: start; }
 }
 @media (max-width: 37rem) {
   .shell { width: calc(100% - 2.25rem); }
